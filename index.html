@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Emploi du temps UA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">UA <span>•</span> Agenda</div>
+    <h1>Mon emploi du temps</h1>
+    <p>Consulte tes cours de l’Université d’Angers.</p>
+  </header>
+
+  <main>
+    <section class="panel setup">
+      <h2>Connecter mon emploi du temps</h2>
+      <p class="muted">Colle ton lien iCalendar (ICS) personnel fourni par le service d’emploi du temps de l’UA.</p>
+      <form id="url-form">
+        <label for="ics-url">Lien ICS</label>
+        <input id="ics-url" type="url" placeholder="https://…" autocomplete="url" required>
+        <button type="submit">Importer l’emploi du temps</button>
+      </form>
+      <div class="or">ou</div>
+      <label class="file-label" for="ics-file">Importer un fichier .ics</label>
+      <input id="ics-file" type="file" accept=".ics,text/calendar">
+      <p class="hint">Le lien est conservé uniquement sur cet appareil. Si l’import par lien est bloqué par le serveur (CORS), télécharge le fichier .ics depuis l’UA et importe-le ici.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel calendar">
+      <div class="calendar-head">
+        <button id="prev" class="secondary" aria-label="Semaine précédente">←</button>
+        <div><h2 id="week-title">Cette semaine</h2><p id="range" class="muted"></p></div>
+        <button id="next" class="secondary" aria-label="Semaine suivante">→</button>
+      </div>
+      <div class="calendar-actions">
+        <button id="today" class="secondary">Aujourd’hui</button>
+        <button id="refresh" class="secondary">Actualiser</button>
+      </div>
+      <div id="events" class="events">
+        <p class="empty">Connecte ton emploi du temps pour afficher tes cours.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Les horaires sont affichés selon le fuseau horaire de ton téléphone.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
